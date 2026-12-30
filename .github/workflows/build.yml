@@ -1,7 +1,7 @@
-name: Build APK
+name: build
 on: [push, workflow_dispatch]
 jobs:
-  build:
+  apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,11 +11,11 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.11.1
-      - run: unzip BoosterGameTurbo-phase1.zip
+          gradle-version: "8.9"
+      - run: unzip BlueBooster.zip
       - run: gradle assembleDebug
-        working-directory: BoosterGameTurbo
+        working-directory: BlueBooster
       - uses: actions/upload-artifact@v4
         with:
-          name: apk
-          path: BoosterGameTurbo/app/build/outputs/apk/debug/*.apk
+          name: BlueBooster-apk
+          path: BlueBooster/app/build/outputs/apk/debug/*.apk
